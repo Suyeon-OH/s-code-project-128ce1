@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-WISE 첫 화면 v1.3 — 모바일 실시간 미리보기</title>
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0; background:#0b1a30; color:#e7eef8; font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;}
+  header{padding:20px 24px 8px;}
+  header h1{margin:0 0 6px; font-size:19px; letter-spacing:-.02em;}
+  header p{margin:0; font-size:13px; color:#9fb4cf; line-height:1.65; max-width:820px;}
+  header code{color:#cfe3ff;}
+  .wrap{display:flex; flex-wrap:wrap; gap:24px; padding:16px 24px 44px; align-items:flex-start;}
+  .stage{flex:none; display:flex; flex-direction:column; align-items:center; gap:10px;}
+  .phone{position:relative; padding:10px; background:#0e1622; border:1px solid #2a4160; border-radius:46px; box-shadow:0 20px 44px rgba(0,0,0,.45); transition:width .2s;}
+  .phone iframe{display:block; width:100%; height:820px; border:0; border-radius:36px; background:#fff;}
+  .phone-size{font-size:12px; color:#9fb4cf; letter-spacing:.02em;}
+  .side{flex:1 1 280px; min-width:260px; max-width:440px; font-size:13px; line-height:1.75; color:#c9d8ea;}
+  .side h2{margin:4px 0 8px; font-size:14px; color:#e7eef8; letter-spacing:-.01em;}
+  .row{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 14px;}
+  .row button{appearance:none; border:1px solid #2f4d75; background:#12294a; color:#dbe8f8; border-radius:999px; padding:6px 12px; font-size:12px; font-weight:700; cursor:pointer; font-family:inherit;}
+  .row button:hover{background:#1b3a66;}
+  .row button.on{background:#2f7de1; border-color:#2f7de1; color:#fff;}
+  .side ul{margin:0 0 14px; padding-left:18px;}
+  .side li{margin:0 0 3px;}
+  .side .note{padding:10px 12px; border:1px solid #2a4160; border-radius:12px; background:#0f213c; font-size:12px; color:#a9c0db; line-height:1.65;}
+  .jump button{appearance:none; border:1px solid #2f4d75; background:transparent; color:#dbe8f8; border-radius:10px; padding:7px 11px; font-size:12px; font-weight:700; cursor:pointer; font-family:inherit;}
+  .jump button:hover{background:#12294a;}
+</style>
+</head>
+<body>
+<header>
+  <h1>K-WISE 첫 화면 v1.3 — 모바일 실시간 미리보기</h1>
+  <p><code>기획안_첫화면.html</code>과 내용이 완전히 같은 사본을 <b>390px 폭</b>에 직접 렌더링했습니다(캡처 이미지 아님). 오른쪽이 아니라 <b>아래 폰 화면 안에서 직접 입력·클릭·스크롤</b>해 보세요. 미리보기용 사본은 iframe에 넣기 위해 CSP 메타 한 줄만 뺀 것이며, 원본 파일은 그대로입니다.</p>
+</header>
+<div class="wrap">
+  <div class="stage">
+    <div class="phone" id="phone"><iframe id="frame" src="_preview_source.html" title="K-WISE 첫 화면 모바일 미리보기" scrolling="yes"></iframe></div>
+    <div class="phone-size" id="sizeLabel">폭 390px · 높이 820px (iPhone 14/15급)</div>
+  </div>
+  <aside class="side">
+    <h2>폭 바꿔 보기</h2>
+    <div class="row" id="widths">
+      <button type="button" data-w="430">430 (Pro Max)</button>
+      <button type="button" data-w="390" class="on">390 (기본)</button>
+      <button type="button" data-w="360">360 (Android)</button>
+      <button type="button" data-w="320">320 (SE)</button>
+    </div>
+    <h2>화면 안에서 바로 이동</h2>
+    <div class="row jump" id="jumps">
+      <button type="button" data-sel="top">맨 위</button>
+      <button type="button" data-sel="#home .portal">01 홈</button>
+      <button type="button" data-sel="#h-knowledge">02 지식DB</button>
+      <button type="button" data-sel="#h-assistant">03 어시스턴트</button>
+      <button type="button" data-sel="#h-troubleshooting">04 TS 카드</button>
+      <button type="button" data-sel="#h-notes">05 요약·원칙</button>
+      <button type="button" id="reset">처음 상태로</button>
+    </div>
+    <h2>눌러 볼 것</h2>
+    <ul>
+      <li>홈 검색창에 <b>P-202 설치·교체 이력 알려줘</b> → 답변이 아래 대화 영역으로 표시</li>
+      <li>지식DB 필터 <b>설치·교체 12</b> → <b>EV-012</b> → 같은 날짜 정비이력(MH-2025-056)로 이동</li>
+      <li>TS 카드에서 <b>TS-108</b> 선택 → <b>[AI 카드 정리]</b> → <b>[직원 승인]</b> → 지식DB에서 보기</li>
+      <li>빈 질문 전송(결과 없음 ①), <b>P-999</b> 질문(답변 보류)</li>
+    </ul>
+    <p class="note">폰 화면 안에서 스크롤됩니다. 안쪽 스크롤바 폭만큼 실제 표시 폭은 약 15px 작게 계산되며(390 → 약 375px), 레이아웃 규칙(820/700/520/359px)은 동일하게 적용됩니다.</p>
+  </aside>
+</div>
+<script>
+(function(){
+  var frame = document.getElementById('frame');
+  var phone = document.getElementById('phone');
+  var sizeLabel = document.getElementById('sizeLabel');
+  var widths = document.getElementById('widths');
+  var names = {430:'430px (iPhone Pro Max급)', 390:'390px (iPhone 14/15급)', 360:'360px (Android)', 320:'320px (iPhone SE 1세대급)'};
+  function setWidth(w){
+    phone.style.width = (w + 20) + 'px';
+    sizeLabel.textContent = '폭 ' + w + 'px · 높이 820px — ' + names[w];
+    Array.prototype.forEach.call(widths.querySelectorAll('button'), function(b){
+      b.classList.toggle('on', Number(b.getAttribute('data-w')) === w);
+    });
+  }
+  widths.addEventListener('click', function(e){
+    var b = e.target.closest('button[data-w]');
+    if(b) setWidth(Number(b.getAttribute('data-w')));
+  });
+  document.getElementById('jumps').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-sel]');
+    if(b && frame.contentWindow){
+      frame.contentWindow.postMessage({ type:'kw-goto', sel:b.getAttribute('data-sel') }, '*');
+    }
+  });
+  document.getElementById('reset').addEventListener('click', function(){
+    frame.src = '_preview_source.html';
+  });
+  setWidth(390);
+})();
+</script>
+</body>
+</html>
